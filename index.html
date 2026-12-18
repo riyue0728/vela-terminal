@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>行情终端</title>
+    </head>
+    <body>
+        <header class="top">
+            <div class="brand">
+                <span class="dot"></span>
+                <h1 id="brand-name">行情终端</h1>
+            </div>
+
+            <div class="group" role="group" aria-label="模式">
+                <button id="mode-replay" class="btn active" data-mode="replay">复盘</button>
+                <button id="mode-live" class="btn" data-mode="live">实时</button>
+            </div>
+
+            <label class="field">
+                <span>品种</span>
+                <select id="symbol"></select>
+            </label>
+
+            <label class="field">
+                <span>周期</span>
+                <select id="timeframe"></select>
+            </label>
+
+            <div id="replay-bar" class="group replay">
+                <input id="replay-date" type="date" />
+                <button id="replay-start" class="btn">起点</button>
+                <button id="replay-step" class="btn">单步</button>
+                <button id="replay-play" class="btn">播放</button>
+                <button id="replay-stop" class="btn">结束</button>
+                <span id="replay-state" class="hint">未开始</span>
+            </div>
+
+            <div class="group">
+                <button id="layout-1" class="btn" data-layout="false">1 图</button>
+                <button id="layout-4" class="btn active" data-layout="4">4 图</button>
+                <button id="theme-toggle" class="btn">主题</button>
+            </div>
+
+            <span id="status" class="status"></span>
+        </header>
+
+        <main id="chart"></main>
+
+        <aside id="pine-panel" class="pine">
+            <header>
+                <strong>Pine 指标与策略</strong>
+                <button id="pine-edit" class="mini">粘贴代码</button>
+                <button id="pine-toggle" class="mini" title="收起/展开">▾</button>
+            </header>
+            <div class="pine-body">
+                <div class="row">
+                    <select id="pine-select"></select>
+                    <button id="pine-run" class="btn">运行</button>
+                    <button id="pine-stop" class="btn">移除</button>
+                </div>
+                <div class="row">
+                    <button id="pine-all-on" class="btn mini" title="仅开启缠论显示项，保留买卖点过滤和交易规则">显示项全开</button>
+                    <button id="pine-defaults" class="btn mini" title="恢复脚本声明的默认值">恢复默认</button>
+                    <span id="pine-input-count" class="hint"></span>
+                </div>
+                <details id="pine-options">
+                    <summary>脚本参数</summary>
+                    <div id="pine-inputs" class="inputs"></div>
+                </details>
+                <p id="pine-message" role="status"></p>
+                <div id="history-actions">
+                    <div class="row">
+                        <select id="history-count" aria-label="历史回测范围">
+                            <option value="3000">最近 3,000 根</option>
+                            <option value="30000">最近 30,000 根</option>
+                            <option value="0">本地全部 K 线</option>
+                            <option value="-1">自选日期 UTC</option>
+                        </select>
+                        <button id="history-test" class="btn active">历史回测</button>
+                        <button id="history-all" class="btn" title="按所选范围依次回测所有策略">全部策略</button>
+                    </div>
+                    <div id="history-dates" hidden>
+                        <label>开始日期（含）<input id="test-start" type="date" required /></label>
+                        <label>结束日期（含）<input id="test-end" type="date" required /></label>
+                    </div>
+                    <div class="hint" id="history-note"></div>
+                    <button class="mini" id="report-open">打开本地回测报告（JSON）</button>
+                    <input id="report-file" type="file" accept=".json" hidden />
+                    <progress id="history-progress" hidden></progress>
+                    <details id="local-library" hidden>
+                        <summary id="local-summary">本机报告</summary>
+                        <div id="local-list"></div>
+                    </details>
+                    <div id="batch-results"></div>
+                </div>
+                <div id="report">
+                <p id="report-scope"></p>
+                <div id="draw-counts"></div>
+                <figure id="curve" hidden>
+                    <figcaption>已平仓资金曲线 · 按成交顺序</figcaption>
+                    <svg viewBox="0 0 300 64" role="img" aria-label="已平仓资金曲线">
+                        <line x1="0" x2="300" stroke="currentColor" stroke-dasharray="3 3" />
+                        <polyline fill="none" stroke-width="1.5" stroke-linejoin="round" />
+                    </svg>
+                </figure>
+                <dl class="stats">
+                    <div><dt>初始资金</dt><dd id="s-start">—</dd></div>
+                    <div><dt>未实现盈亏</dt><dd id="s-open">—</dd></div>
+                    <div><dt>权益</dt><dd id="s-equity">—</dd></div>
+                    <div><dt>净盈亏</dt><dd id="s-pnl">—</dd></div>
+                    <div><dt>持仓</dt><dd id="s-pos">—</dd></div>
+                    <div><dt>胜率</dt><dd id="s-win">—</dd></div>
+                    <div><dt>最大回撤</dt><dd id="s-dd">—</dd></div>
+                    <div><dt>已平仓 / 未平仓</dt><dd id="s-trades">—</dd></div>
+                    <div><dt>已平仓手续费</dt><dd id="s-fees">—</dd></div>
+                    <div><dt title="总盈利除以总亏损绝对值">盈利因子</dt><dd id="s-factor">—</dd></div>
+                    <div><dt title="PineTS 月收益口径，短样本波动较大">夏普（引擎）</dt><dd id="s-sharpe">—</dd></div>
+                    <div><dt>超额收益</dt><dd id="s-outperf">—</dd></div>
+                </dl>
+                <details id="pine-trades-wrap" class="trades">
+                    <summary>成交明细 <span id="pine-trade-count"></span></summary>
+                    <div class="row">
+                        <button id="pine-export" class="btn mini">导出 CSV</button>
+                        <button id="pine-export-json" class="btn mini">导出 JSON</button>
+                    </div>
+                    <div id="pine-trades" class="trade-list"></div>
+                    <div id="trade-pages" class="row" hidden>
+                        <button class="mini" id="trade-prev">上一页</button>
+                        <span class="hint" id="trade-page"></span>
+                        <button class="mini" id="trade-next">下一页</button>
+                    </div>
+                </details>
+                </div>
+                <p class="agpl">
+                    Pine 运行时为 AGPL-3.0-only。对外提供前请阅读
+                    <code>D:\vela\README.md</code> 的许可证章节。
+                </p>
+            </div>
+        </aside>
+        <dialog id="editor">
+            <h2>Pine 脚本</h2>
+            <p>仅加载可信代码。脚本保留在本页，刷新后清除。</p>
+            <textarea id="pine-source" aria-label="Pine 源码" spellcheck="false" placeholder="//@version=6"></textarea>
+            <p id="editor-error" role="alert"></p>
+            <button class="btn active" id="pine-apply">加载到面板</button>
+            <button class="btn" id="pine-cancel">取消</button>
+        </dialog>
+
+        <footer class="foot">
+            <span>图表由 <a href="https://velacharts.dev" target="_blank" rel="noopener">Vela</a> 渲染（Apache-2.0）</span>
+            <span id="data-note"></span>
+        </footer>
+
+        <script type="module" src="/src/main.ts"></script>
+    </body>
+</html>

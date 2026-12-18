@@ -1,0 +1,12 @@
+# NOTICE
+
+本项目包含以下第三方作品：
+
+- LuxAlgo Vela（@luxalgo/vela）—— Apache License 2.0。版权所有 (c) 2026 LuxAlgo。
+  图表上必须保留指向 https://velacharts.dev 的可见署名，本项目已保留。
+  许可证与归属声明见 licenses/LICENSE 与 licenses/NOTICE。
+- LuxAlgo Vela PineTS（@luxalgo/vela-pinets）与 PineTS（pinets）—— GNU AGPL-3.0-only。
+  许可证全文见 licenses/vela-pinets-LICENSE.txt 与 licenses/pinets-LICENSE.txt。
+
+本仓库不含任何私有策略脚本。使用者自行放入 src/pine/ 的脚本，版权归其作者所有，
+适用其自行声明的许可（例如 Mozilla Public License 2.0）。

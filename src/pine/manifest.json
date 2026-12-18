@@ -1,0 +1,105 @@
+{
+  "ema-cross.pine": {
+    "id": "ema-cross",
+    "title": "EMA 交叉策略",
+    "kind": "strategy",
+    "inputCount": 2,
+    "inputs": [
+      {
+        "title": "快线周期",
+        "varId": "fastLen",
+        "type": "int",
+        "defval": 20,
+        "group": "",
+        "inline": "",
+        "tooltip": ""
+      },
+      {
+        "title": "慢线周期",
+        "varId": "slowLen",
+        "type": "int",
+        "defval": 50,
+        "group": "",
+        "inline": "",
+        "tooltip": ""
+      }
+    ]
+  },
+  "ema-rsi.pine": {
+    "id": "ema-rsi",
+    "title": "EMA + RSI 指标",
+    "kind": "indicator",
+    "inputCount": 3,
+    "inputs": [
+      {
+        "title": "快线周期",
+        "varId": "fastLen",
+        "type": "int",
+        "defval": 20,
+        "group": "",
+        "inline": "",
+        "tooltip": ""
+      },
+      {
+        "title": "慢线周期",
+        "varId": "slowLen",
+        "type": "int",
+        "defval": 50,
+        "group": "",
+        "inline": "",
+        "tooltip": ""
+      },
+      {
+        "title": "RSI 周期",
+        "varId": "rsiLen",
+        "type": "int",
+        "defval": 14,
+        "group": "",
+        "inline": "",
+        "tooltip": ""
+      }
+    ]
+  },
+  "gate1-draw.pine": {
+    "id": "gate1-draw",
+    "title": "Gate1 绘图测试",
+    "kind": "indicator",
+    "inputCount": 0,
+    "inputs": []
+  },
+  "rsi-reversal.pine": {
+    "id": "rsi-reversal",
+    "title": "RSI 反转策略",
+    "kind": "strategy",
+    "inputCount": 3,
+    "inputs": [
+      {
+        "title": "RSI 周期",
+        "varId": "len",
+        "type": "int",
+        "defval": 14,
+        "group": "",
+        "inline": "",
+        "tooltip": ""
+      },
+      {
+        "title": "超买",
+        "varId": "overbought",
+        "type": "int",
+        "defval": 70,
+        "group": "",
+        "inline": "",
+        "tooltip": ""
+      },
+      {
+        "title": "超卖",
+        "varId": "oversold",
+        "type": "int",
+        "defval": 30,
+        "group": "",
+        "inline": "",
+        "tooltip": ""
+      }
+    ]
+  }
+}

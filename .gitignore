@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.cache/
+*.log
+
+# 本地行情与回测输出体积大，用下载脚本重新获取
+public/data/*.json
+scripts/*.json
+scripts/*.csv
+scripts/*.err.log
+
+# 私有策略脚本，不提交
+src/pine/chanlun-max.pine
+baselines/chan-*.json
+baselines/chan-*.csv
+
+# 打包产物
+*.zip

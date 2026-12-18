@@ -1,0 +1,17 @@
+//@version=6
+indicator("EMA + RSI 指标", overlay=false)
+
+fastLen = input.int(20, "快线周期")
+slowLen = input.int(50, "慢线周期")
+rsiLen = input.int(14, "RSI 周期")
+
+fast = ta.ema(close, fastLen)
+slow = ta.ema(close, slowLen)
+r = ta.rsi(close, rsiLen)
+
+plot(r, "RSI", color=color.purple, linewidth=2)
+hline(70, "超买", color=color.red, linestyle=hline.style_dotted)
+hline(30, "超卖", color=color.green, linestyle=hline.style_dotted)
+
+plot(fast, "快线", color=color.orange, force_overlay=true)
+plot(slow, "慢线", color=color.aqua, force_overlay=true)
