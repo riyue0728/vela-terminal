@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.cache/
+*.log
+
+# 本地行情与回测输出体积大，用下载脚本重新获取
+public/data/*.json
+scripts/*.json
+scripts/*.csv
+scripts/*.err.log
+
+# 私有策略脚本不提交，可用同名 .gitignore 规则自行排除
+
+# 打包产物
+*.zip

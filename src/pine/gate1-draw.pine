@@ -1,0 +1,10 @@
+//@version=6
+indicator("Gate1 绘图测试", overlay=true)
+
+int back = last_bar_index - bar_index
+if back <= 300 and back % 10 == 0
+    line.new(bar_index-15, close[15], bar_index, close, color=color.red, width=2)
+    box.new(bar_index-15, high[15], bar_index, low[15], bgcolor=color.new(color.blue, 70), border_color=color.blue)
+    label.new(bar_index, low[15], "P" + str.tostring(bar_index), style=label.style_label_up, color=color.orange, textcolor=color.white)
+
+plot(close, "close", color=color.yellow)
